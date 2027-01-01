@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Açaí da Praia | Cardápio Digital & Delivery</title>
+  <style>
+    :root {
+      --bg: #0f0a14;
+      --surface: #1a1124;
+      --surface-light: #261836;
+      --purple: #9333ea;
+      --purple-light: #c084fc;
+      --text: #faf5ff;
+      --muted: #c4b5fd;
+      --muted-dark: #a78bfa;
+      --wpp: #22c55e;
+      --wpp-hover: #16a34a;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Barra superior */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 10, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .nav-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--purple-light);
+    }
+
+    .nav-cta {
+      background: var(--purple);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 6px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 20px 52px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(147, 51, 234, 0.28), transparent 62%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      color: var(--purple-light);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--purple);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: #a855f7;
+      transform: translateY(-2px);
+    }
+
+    /* Seções */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-tag {
+      color: var(--purple-light);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-header h2 {
+      font-size: 1.7rem;
+    }
+
+    /* Card do Montador */
+    .builder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .step-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .step-title:first-child {
+      margin-top: 0;
+    }
+
+    .step-title span {
+      background: var(--purple);
+      color: #fff;
+      font-size: 0.78rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-sub {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: -8px;
+      margin-bottom: 12px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .option-item:hover {
+      border-color: var(--purple-light);
+    }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .option-left input {
+      accent-color: var(--purple-light);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .option-price {
+      color: var(--purple-light);
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    /* Campos de entrega */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--purple-light);
+    }
+
+    /* Resumo e Botão */
+    .summary-bar {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .total-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .total-box strong {
+      font-size: 1.65rem;
+      color: var(--text);
+    }
+
+    .btn-order {
+      background: var(--wpp);
+      color: #052e16;
+      border: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px 26px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-order:hover {
+      background: var(--wpp-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Info e Avaliações */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .info-card h3 {
+      color: var(--purple-light);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 44px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer .demo-note {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">Açaí da <span>Praia</span></a>
+      <a href="#montar" class="nav-cta">Montar Pedido</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Delivery aberto • Entrega média em 35 min
+      </div>
+      <h1>O açaí mais cremoso da região, <span>do seu jeito</span>.</h1>
+      <p>
+        Monte seu copo ou barca em segundos, confira o valor na hora e envie o pedido
+        pronto direto para o nosso WhatsApp.
+      </p>
+      <a href="#montar" class="btn-primary">Montar meu açaí agora</a>
+    </div>
+  </header>
+
+  <section id="montar">
+    <div class="section-header">
+      <span class="section-tag">Cardápio Interativo</span>
+      <h2>Monte seu Pedido</h2>
+    </div>
+
+    <div class="builder-card">
+      <div class="step-title"><span>1</span> Escolha o tamanho</div>
+      <div class="options-grid" id="sizes">
+        <label class="option-item">
+          <div class="option-left">
+            <input type="radio" name="size" value="Copo 300ml" data-price="14" checked />
+            <span>Copo 300ml</span>
+          </div>
+          <span class="option-price">R$ 14,00</span>
+        </label>
+        <label class="option-item">
+          <div class="option-left">
+            <input type="radio" name="size" value="Copo 500ml" data-price="20" />
+            <span>Copo 500ml</span>
+          </div>
+          <span class="option-price">R$ 20,00</span>
+        </label>
+        <label class="option-item">
+          <div class="option-left">
+            <input type="radio" name="size" value="Copo 700ml" data-price="26" />
+            <span>Copo 700ml</span>
+          </div>
+          <span class="option-price">R$ 26,00</span>
+        </label>
+        <label class="option-item">
+          <div class="option-left">
+            <input type="radio" name="size" value="Barca 1 Litro" data-price="42" />
+            <span>Barca 1 Litro</span>
+          </div>
+          <span class="option-price">R$ 42,00</span>
+        </label>
+      </div>
+
+      <div class="step-title"><span>2</span> Acompanhamentos grátis</div>
+      <p class="step-sub">Escolha seus favoritos sem custo extra:</p>
+      <div class="options-grid" id="free-toppings">
+        <label class="option-item">
+          <div class="option-left">
+            <input type="checkbox" value="Leite em pó" />
+            <span>Leite em pó</span>
+          </div>
+          <span class="option-price">Grátis</span>
+        </label>
+        <label class="option-item">
+          <div class="option-left">
+            <input type="checkbox" value="Leite condensado" />
+            <span>Leite condensado</span>
+          </div>
+          <span class="option-price">Grátis</span>
+        </label>
+        <label class="option-item">
+          <div class="option-left">
+            <input type="checkbox" value="Granola" />
+            <span>Granola crocante</span>
+          </div>
+          <span class="option-price">Grátis</span>
+        </label>
+        <label class="option-item">
+          <div class="option-left">
+            <input type="checkbox" value="Banana" />
+            <span>Banana em rodelas</span>
+          </div>
+          <span class="option-price">Grátis</span>
+        </label>
+        <label class="option-item">
+          <div class="option-left">
+            <input type="checkbox" value="Paçoca" />
+            <span>Paçoca</span>
+          </div>
+          <span class="option-price">Grátis</span>
+        </label>
+        <label class="option-item">
+          <div class="option-left">
+            <input type="checkbox" value="Amendoim" />
+            <span>Amendoim triturado</span>
+          </div>
+          <span class="option-price">Grátis</span>
+        </label>
+      </div>
+
+      <div class="step-title"><span>3</span> Adicionais especiais</div>
+      <div class="options-grid" id="paid-toppings">
+        <label class="option-item">
+          <div class="option-left">
+            <input type="checkbox" value="Nutella" data-price="6" />
+            <span>Nutella</span>
+          </div>
+          <span class="option-price">+ R$ 6,00</span>
+        </label>
+        <label class="option-item">
+          <div class="option-left">
+            <input type="checkbox" value="Morango" data-price="4" />
+            <span>Morango fresco</span>
+          </div>
+          <span class="option-price">+ R$ 4,00</span>
+        </label>
+        <label class="option-item">
+          <div class="option-left">
+            <input type="checkbox" value="Creme de Ninho" data-price="5" />
+            <span>Creme de Ninho</span>
+          </div>
+          <span class="option-price">+ R$ 5,00</span>
+        </label>
+        <label class="option-item">
+          <div class="option-left">
+            <input type="checkbox" value="Oreo" data-price="3.5" />
+            <span>Oreo</span>
+          </div>
+          <span class="option-price">+ R$ 3,50</span>
+        </label>
+      </div>
+
+      <div class="step-title"><span>4</span> Dados para entrega</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="customer-name">Seu nome</label>
+          <input type="text" id="customer-name" placeholder="Ex.: Carlos Silva" />
+        </div>
+        <div class="field">
+          <label for="address">Endereço e bairro</label>
+          <input type="text" id="address" placeholder="Rua, número e referência" />
+        </div>
+        <div class="field">
+          <label for="payment">Forma de pagamento</label>
+          <select id="payment">
+            <option value="Pix">Pix</option>
+            <option value="Cartão na entrega">Cartão na entrega</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+        <div class="field" id="change-field" style="display: none;">
+          <label for="change">Troco para quanto? (opcional)</label>
+          <input type="text" id="change" placeholder="Ex.: R$ 50,00" />
+        </div>
+      </div>
+
+      <div class="summary-bar">
+        <div class="total-box">
+          <small>Total estimado (sem taxa de entrega)</small>
+          <strong id="total-display">R$ 14,00</strong>
+        </div>
+        <button class="btn-order" onclick="sendOrder()">
+          Enviar pedido no WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>🕒 Horário de Delivery</h3>
+        <p>Todos os dias das 14:00 às 23:00.</p>
+      </div>
+      <div class="info-card">
+        <h3>📍 Retirada no Balcão</h3>
+        <p>Av. Roberto Freire, 920 — Ponta Negra, Natal/RN.</p>
+      </div>
+      <div class="info-card">
+        <h3>⭐ Avaliação dos Clientes</h3>
+        <p>4,9/5 baseado em mais de 400 pedidos entregues no mês.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2027 Açaí da Praia. Todos os direitos reservados.</p>
+    <p class="demo-note">
+      Projeto demonstrativo fictício desenvolvido por Júlio César.
+    </p>
+  </footer>
+
+  <script>
+    const totalDisplay = document.getElementById('total-display');
+    const paymentSelect = document.getElementById('payment');
+    const changeField = document.getElementById('change-field');
+
+    function calculateTotal() {
+      const selectedSize = document.querySelector('input[name="size"]:checked');
+      let total = parseFloat(selectedSize.dataset.price);
+
+      const paidItems = document.querySelectorAll('#paid-toppings input:checked');
+      paidItems.forEach((item) => {
+        total += parseFloat(item.dataset.price);
+      });
+
+      totalDisplay.textContent = total.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+
+      return total;
+    }
+
+    document.querySelectorAll('input[name="size"], #paid-toppings input').forEach((el) => {
+      el.addEventListener('change', calculateTotal);
+    });
+
+    paymentSelect.addEventListener('change', () => {
+      changeField.style.display = paymentSelect.value === 'Dinheiro' ? 'block' : 'none';
+    });
+
+    function sendOrder() {
+      const size = document.querySelector('input[name="size"]:checked').value;
+      const freeList = Array.from(document.querySelectorAll('#free-toppings input:checked'))
+        .map((el) => el.value);
+      const paidList = Array.from(document.querySelectorAll('#paid-toppings input:checked'))
+        .map((el) => el.value);
+
+      const name = document.getElementById('customer-name').value.trim() || 'Não informado';
+      const address = document.getElementById('address').value.trim() || 'A combinar';
+      const payment = paymentSelect.value;
+      const change = document.getElementById('change').value.trim();
+      const total = calculateTotal().toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+
+      let message = `*Novo Pedido - Açaí da Praia* 🍧\n\n`;
+      message += `*Tamanho:* ${size}\n`;
+      message += `*Acompanhamentos:* ${freeList.length ? freeList.join(', ') : 'Nenhum'}\n`;
+      message += `*Adicionais:* ${paidList.length ? paidList.join(', ') : 'Nenhum'}\n\n`;
+      message += `*Cliente:* ${name}\n`;
+      message += `*Endereço:* ${address}\n`;
+      message += `*Pagamento:* ${payment}`;
+      if (payment === 'Dinheiro' && change) {
+        message += ` (Troco para ${change})`;
+      }
+      message += `\n*Total estimado:* ${total}`;
+
+      const phone = '5584999999999';
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
